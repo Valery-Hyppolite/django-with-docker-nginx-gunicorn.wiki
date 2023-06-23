@@ -44,11 +44,23 @@ you can also create a user for this docker file by uncommenting out the "**usera
 * In the config file, past this text in it. 
 
 
-![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/863e7826-3d3a-4c31-bdae-67f8306562da)
+![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/8ce8e6cd-e172-4490-a888-0d90d230521a)
 
 
 Set your staticfiles location. Replace the **staticfiles** name with your **STATIC_ROOT** file name which you can find under setting.py 
 Leave everything as default.
+
+**CREATE DOCKERFILE FOR NGINX**
+* This docker file copy the default.config file to nginx container ect directory and create a directory for your staticfile.
+
+
+![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/8fe0b498-7ff8-4bad-84fb-2134f76e767d)
+
+FROM nginx:alpine3.17-slim
+COPY ./default.conf /etc/nginx/conf.d/default.conf
+RUN  mkdir -p /app/staticfiles
+
+
 
 
 
