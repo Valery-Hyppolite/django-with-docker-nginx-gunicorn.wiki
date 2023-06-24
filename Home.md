@@ -49,9 +49,10 @@ you can also create a user for this docker file by uncommenting out the "**usera
 
 Set your staticfiles location. Replace the **staticfiles** name with your **STATIC_ROOT** file name which you can find under setting.py 
 Leave everything as default.
+The app/staticfile will be created in the nginx docker file. The app/staticfile is where nginx will look to find your staticfiles and serve them.
 
 **CREATE DOCKERFILE FOR NGINX**
-* This docker file copy the default.config file to nginx container ect directory and create a directory for your staticfile.
+* This docker file copies the default.config file to the nginx container etc directory and creates an app/staticfiles file directory for your staticfile.
 
 
 ![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/8fe0b498-7ff8-4bad-84fb-2134f76e767d)
@@ -60,8 +61,37 @@ FROM nginx:alpine3.17-slim
 COPY ./default.conf /etc/nginx/conf.d/default.conf
 RUN  mkdir -p /app/staticfiles
 
+**CREATE DOCKER-COMPOSE FILE**
 
+This docker file creates 3 services: 
+* **django_app** your django app image
+* **Nginx** the nginx image 
+* **Cerbot** the cerbot service that will add SSL to your domain
+create a docker-compose file and named it docker-compose-deploy.yml and type the configuration below in it.
 
+![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/0e484991-d599-4561-bd9b-d65675a686c2)
 
+* Change the **staticfiles** name to your STATIC_ROOT name file. This is the same staticfiles name you set in the nginx docker file
+* add your **domain or subdomain** name and ** email address** . This is needed so Cerbot can provide you with an SSL certificate for your domain.
+save the file
 
+**Deployment**
+Add your project to GitHub.
+clone your project to the EC2 instance. Make sure your ec2 instance has docker and docker-compose installed.
+navigate to your project directory
+Run: docker compose -f docker-compose-deploy.yml build
+After your images have build run this command to run your containers
 
+RUN: docker compose -f docker-compose-deploy.yml up
+As this command runs you should see all 3 services up and you should get a message of Successful SSL certificate install by cerbot.
+if you got an error, please check your configuration file, and make sure everything is correct. make sure your domain or subdomain name and email are typed correctly. 
+
+If everything went well, exit the container running: docker compose -f docker-compose-deploy.yml down
+
+Now that you have the certification for your domain name, we need to edit the docker-compose-deploy.yml file to add the certificate. 
+on the command line, type, sudo nano docker-compose-deploy.yml
+delete everything in there, and replace it with this configuration below. 
+Add your domain name to the place specifies in red and add your STATI ROOT file name under location indicated in red.
+leave everything else as default. 
+
+![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/8eb4226c-2c85-4b33-b0c1-ce43257d32a0)
