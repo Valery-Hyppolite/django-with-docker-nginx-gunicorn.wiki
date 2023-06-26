@@ -21,7 +21,7 @@
 
 
 ## Create a script
-In your root folder, create a script with the name: **entrypoint.sh**, place the text below in it, and save. This script will run migration, collect your static files, and let Gunicorn start your application. 
+In your root folder, create a script with the name: **entrypoint.sh**, place the text below in it, then save. This script will run migration, collect your static files, and let Gunicorn start your application. 
 
 ![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/fe3507be-4eb5-4e43-b437-1c92d40ab7fa)
 
@@ -35,13 +35,13 @@ This docker file will create an **app** directory. In that **app** directory, we
 
 ![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/a1ef6ab9-e33f-4721-8ab1-79d3390ce2b1)
 
-you can also create a user for this docker file by uncommenting out the "**useradd**" section. it's not necessary but it is best practice. 
+You can also create a user for this docker file by uncommenting out the "**useradd**" section. it's not necessary but it is best practice. 
 
 
 ## Create Nginx config file and docker file
-* create a folder in the root directory of your project named nginx.
-* Inside that folder create a file named: **default.conf** and a docker file named **Dockerfile**
-* In the config file, past this text in it.
+* create a folder in the root directory of your project name it nginx.
+* Inside that folder, create a file named: **default.conf** and a docker file named **Dockerfile**
+* In the config file, paste this text in it.
 * Replace anything marked in red rectangles.
 
 
@@ -50,10 +50,10 @@ you can also create a user for this docker file by uncommenting out the "**usera
 
 * **Replace ** the **staticfiles** name with your **STATIC_ROOT** file name which you can find under setting.py 
 * Leave everything as default.
-* The **app/staticfile** is where Nginx will look to find your staticfiles and serve them. This directory will be created inside the nginx dokcer file which we will create next.
+* The **app/staticfile** is where Nginx will look to find your staticfiles and serve them. This directory will be created inside the nginx dokcer file which we will creating next.
 
 ## CREATE DOCKERFILE FOR NGINX
-* This docker file copies the default.config file to the nginx container etc directory and creates an app/staticfiles file directory for your staticfiles.
+* This docker file copies the default.config file to the nginx container **etc** directory and creates an app/staticfiles file directory for your staticfiles.
 
 
 ![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/8fe0b498-7ff8-4bad-84fb-2134f76e767d)
@@ -72,8 +72,8 @@ This docker file creates 3 services:
 
 ***
 
-* Create a docker-compose file and named it **docker-compose-deploy.yml** and type the configuration below in it.
-* Replace anything marked in red rectangles.
+* Create a docker-compose file and name it **docker-compose-deploy.yml** and type the configuration below in it.
+* Replace anything marked in red rectangles then save the file.
 
 ![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/0e484991-d599-4561-bd9b-d65675a686c2)
 
@@ -85,14 +85,14 @@ This docker file creates 3 services:
 * Add your project to GitHub.
 * Clone your project to the EC2 instance. Make sure your ec2 instance has docker and docker-compose installed.
 * Navigate to your project directory
-* Run: docker compose -f docker-compose-deploy.yml build
+* Run: docker-compose -f docker-compose-deploy.yml build
 * After your images have been built run this command below to run your containers
 * RUN: docker compose -f docker-compose-deploy.yml up
 
-* As this command runs you should see all 3 services up and you should get a message of Successful SSL certificate install by Cerbot.
+* As this command runs you should see all 3 services up and you should get a message of Successful SSL certificate installed by Cerbot.
 * if you got an error, please check your configuration file, and make sure everything is correct. make sure your domain or subdomain name and email are typed correctly. 
 
-* If everything went well, exit the containers by typing CRTL Z OR COMMAND Z:
+* If everything went well, exit the containers by typing **CRTL Z OR COMMAND Z**:
 * Then RUN: docker compose -f docker-compose-deploy.yml down
 
 
@@ -102,11 +102,11 @@ Now that you have the certification for your domain name, we need to edit the do
 
 * On the command line, type, **sudo nano docker-compose-deploy.yml**
 * Delete everything inside the file, and replace it with the configuration below.
-* Add your **domain** name to the place specifies in red and add your **STATI ROOT **file name again under **location** indicated in red.
+* Add your **domain** name to the place specified in red rectangles and add your **STATIC ROOT **file name again under **location** indicated in red.
 * leave everything else as default. 
 
 ![image](https://github.com/Valery-Hyppolite/django-with-docker-nginx-gunicorn/assets/83102811/8eb4226c-2c85-4b33-b0c1-ce43257d32a0)
 
-Run:  RUN: docker compose -f docker-compose-deploy.yml -d
+RUN: docker compose -f docker-compose-deploy.yml -d
 * This command will run the containers on the background
-* Now, paste your domain name in the browser, you should see your app. 
+* Now, paste your domain name into the browser, you should see your app now. 
